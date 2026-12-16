@@ -87,14 +87,12 @@ export const MPAControls = {
                 // defaultEndDate.setDate(defaultEndDate.getDate() - 1);
 
                 // I was asked to set these defaults
-                const startDate = new Date(data.max_date);
-                startDate.setFullYear(2020, 1, 1);
+                const startDate = new Date(2020, 0, 1);
 
                 const defaultEndDate = new Date(data.max_date);
                 defaultEndDate.setDate(defaultEndDate.getDate() - 1);
 
-                const selectedDate = new Date(data.max_date);
-                selectedDate.setFullYear(2024, 1, 1);
+                const selectedDate = new Date(2024, 0, 1);
 
                 // Update component state
                 this.state.dates.end_date = defaultEndDate.toISOString().split('T')[0];

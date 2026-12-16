@@ -28,4 +28,4 @@ RUN useradd -m -r appuser && chown -R appuser /opt/project
 # Copy project
 COPY . .
 
-RUN python manage.py collectstatic --noinput --clear
+RUN python manage.py collectstatic --no-input --clear
