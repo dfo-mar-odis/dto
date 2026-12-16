@@ -10,7 +10,7 @@ if settings.DEBUG:
 
 settings.INSTALLED_APPS.append('django_extensions')
 
-ALLOWED_HOSTS = ["localhost"]
+ALLOWED_HOSTS = ["*"]
 
 LOGGERS = (
     {
