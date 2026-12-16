@@ -10,3 +10,5 @@ services:
     command: /bin/bash entry-point.sh
     env_file:
       - ./.env.remote
+    volumes:
+      - .:/opt/project

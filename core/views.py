@@ -516,8 +516,9 @@ def get_max_date(request):
     # use the session variable for the climate model, unless otherwise specified
     ts_model = int(request.session.get('selected_model', 1))
     ts_model = request.GET.get('model', ts_model)
+    ts_date = models.Timeseries.objects.filter(type=ts_type, model=ts_model).order_by('date_time').last()
 
-    return JsonResponse({'max_date': models.Timeseries.objects.filter(type=ts_type, model=ts_model).aggregate(Max('date_time'))["date_time__max"]})
+    return JsonResponse({'max_date': ts_date.date_time})
 
 def get_climate_models(request):
     mpa_id = int(request.GET.get('mpa_id', -1))

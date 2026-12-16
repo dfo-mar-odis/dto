@@ -20,9 +20,9 @@ export const MPAControls = {
             state: {
                 depth: "",
                 dates: {
-                    start_date: null,
+                    start_date: "2020-01-01",
                     end_date: null,
-                    selected_date: null
+                    selected_date: "2024-01-01"
                 },
                 depths: [],
             },
@@ -80,16 +80,26 @@ export const MPAControls = {
             .then(response => response.json())
             .then(data => {
                 // Calculate start date (5 years before end date)
+                // const startDate = new Date(data.max_date);
+                // startDate.setFullYear(startDate.getFullYear() - 5);
+                //
+                // const defaultEndDate = new Date(data.max_date);
+                // defaultEndDate.setDate(defaultEndDate.getDate() - 1);
+
+                // I was asked to set these defaults
                 const startDate = new Date(data.max_date);
-                startDate.setFullYear(startDate.getFullYear() - 5);
+                startDate.setFullYear(2020, 1, 1);
 
                 const defaultEndDate = new Date(data.max_date);
                 defaultEndDate.setDate(defaultEndDate.getDate() - 1);
 
+                const selectedDate = new Date(data.max_date);
+                selectedDate.setFullYear(2024, 1, 1);
+
                 // Update component state
                 this.state.dates.end_date = defaultEndDate.toISOString().split('T')[0];
                 this.state.dates.start_date = startDate.toISOString().split('T')[0];
-                this.state.dates.selected_date = this.state.dates.end_date;
+                this.state.dates.selected_date = selectedDate.toISOString().split('T')[0] //this.state.dates.end_date;
 
                 // Initialize with default zoom range
                 this.$nextTick(() => {
